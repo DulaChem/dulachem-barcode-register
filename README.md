@@ -1,0 +1,1 @@
+# dulachem-barcode-register
