@@ -1,0 +1,274 @@
+
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DulaChem — Barcode System Lifetime Request & Payment Form</title>
+  <style>
+    :root {
+      --navy: #071120;
+      --emerald: #064e3b;
+      --teal: #0d9488;
+      --gold: #d97706;
+      --gold-bg: #fffbeb;
+      --bg: #f3f5f8;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --wa: #16a34a;
+      --danger: #dc2626;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Sinhala", sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; line-height: 1.5; }
+    .wrap {
+      max-width: 720px; margin: 0 auto; background: var(--card);
+      border-radius: 18px; overflow: hidden; box-shadow: 0 14px 32px rgba(15,23,42,0.1);
+      border-top: 6px solid var(--emerald);
+    }
+    .hero {
+      background: linear-gradient(125deg, var(--navy) 0%, #0b2538 55%, var(--emerald) 100%);
+      color: #fff; padding: 24px 22px;
+    }
+    .tag {
+      display: inline-block; background: var(--gold); color: #fff;
+      font-size: 12px; font-weight: 800; padding: 4px 12px; border-radius: 999px; margin-bottom: 10px;
+    }
+    .hero h1 { margin: 0 0 8px; font-size: 20px; line-height: 1.35; }
+    .hero p { margin: 0; font-size: 13.5px; color: #e2e8f0; }
+
+    .section {
+      margin: 16px 20px 0; padding: 16px; border-radius: 14px;
+      background: #f8fafc; border: 1.5px solid #e2e8f0; font-size: 13.5px;
+    }
+    .section-title { font-weight: 800; color: var(--navy); margin-bottom: 8px; font-size: 14.5px; }
+
+    .features {
+      margin: 16px 20px 0; padding: 16px; border-radius: 14px;
+      background: #ecfdf5; border: 1px solid #a7f3d0; font-size: 13.5px;
+    }
+    .features ul { margin: 6px 0 0; padding-left: 18px; }
+
+    .price-strip {
+      margin: 14px 20px 0; padding: 14px 16px; border-radius: 14px;
+      background: var(--gold-bg); border: 1.5px solid #f59e0b; color: #78350f;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+      font-weight: 700;
+    }
+    .price-strip strong { font-size: 18px; color: #92400e; }
+
+    form { padding: 20px; }
+    .field { margin-bottom: 16px; }
+    label.field-label { display: block; font-weight: 700; font-size: 13.5px; margin-bottom: 6px; color: var(--text); }
+    .warn-note { font-size: 12px; color: var(--danger); font-weight: 700; margin-top: 5px; }
+
+    .choice-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 9px;
+    }
+    .choice-item {
+      display: flex; align-items: center; gap: 8px;
+      padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 11px;
+      background: #fff; cursor: pointer; font-size: 13.5px; font-weight: 600;
+    }
+    .choice-item input { width: auto; margin: 0; accent-color: var(--teal); }
+
+    input[type="text"], select, textarea {
+      width: 100%; padding: 11px 13px; border: 1.5px solid var(--border);
+      border-radius: 11px; font-size: 14px; background: #fff; color: var(--text);
+    }
+    input[type="text"]:focus, select:focus, textarea:focus {
+      outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px rgba(13,148,136,0.15);
+    }
+
+    .bank-box {
+      background: #fffbeb; border: 1.5px solid #f59e0b; border-radius: 14px;
+      padding: 16px; margin-bottom: 16px; font-size: 13.5px;
+    }
+    .bank-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; margin-top: 8px; }
+    .bank-cell { background: #fff; border: 1px solid #fde68a; border-radius: 10px; padding: 9px 12px; }
+    .bank-cell span { display: block; font-size: 11.5px; color: var(--muted); font-weight: 700; }
+    .bank-cell strong { font-size: 13.5px; color: var(--text); }
+
+    .btn-row { display: flex; flex-direction: column; gap: 10px; }
+    .btn-primary {
+      width: 100%; border: none; border-radius: 12px; padding: 14px 18px;
+      background: linear-gradient(135deg, #0f766e 0%, var(--emerald) 100%);
+      color: #fff; font-size: 15px; font-weight: 800; cursor: pointer;
+    }
+    .btn-wa {
+      width: 100%; border: none; border-radius: 12px; padding: 14px 18px;
+      background: linear-gradient(135deg, #22c55e 0%, var(--wa) 100%);
+      color: #fff; font-size: 15.5px; font-weight: 800; cursor: pointer;
+      box-shadow: 0 8px 20px rgba(22,163,74,0.28);
+    }
+    .error-msg {
+      background: #fef2f2; border: 1.5px solid #fca5a5; color: var(--danger);
+      padding: 10px 13px; border-radius: 10px; font-size: 13px; font-weight: 700;
+      margin-bottom: 14px; display: none;
+    }
+    .hint { text-align: center; font-size: 12px; color: var(--muted); margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <span class="tag">LIMITED LAUNCH OFFER • UNLIMITED ITEMS &amp; BARCODES</span>
+      <h1>DulaChem — Barcode System Lifetime Request</h1>
+      <p>Ideal barcode app for your ideal business name — ඔබේ ව්‍යාපාරික නාමයටම Lock වූ Link එක ලබාගන්න.</p>
+    </div>
+
+    <div class="features">
+      <strong>ප්‍රධාන විශේෂාංග:</strong>
+      <ul>
+        <li>Unlimited Items &amp; Unlimited Barcodes (අන්ලිමිටඩ් අයිතම සහ බාර්කෝඩ්)</li>
+        <li>Product Category &amp; Price Master + Supermarket / Catalog Price Sheet PDF</li>
+        <li>A4 Print-Ready Sticker Sheet (3×10 = 30 Stickers / Page) • Code 128 &amp; GS1 / EAN-13</li>
+        <li>එකම ව්‍යාපාර නමින් අංශ කිහිපයකට (divisions/units) වුවද සකස් කරගත හැක</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Company Lock &amp; Client Link Studio</div>
+      Demo පිටුවේ නම <strong>SERATO LANKA - DEMO</strong> ලෙස lock වී ඇත. Full Version හි Admin Client Link Studio හරහා ඔබේ ව්‍යාපාර නාමයටම link එක lock කෙරේ.
+    </div>
+
+    <div class="price-strip">
+      <span>Lifetime Package (එක් වරක් පමණි • සීමිත කාලයකට)</span>
+      <strong>රු. 3,000</strong>
+    </div>
+
+    <form id="barcodeRequestForm" onsubmit="handleSubmit(event)">
+      <div id="formError" class="error-msg"></div>
+
+      <!-- 1. Source / How did you come here? (Mandatory tick) -->
+      <div class="field">
+        <label class="field-label">1. ඔබ මේ පද්ධතිය / පෝරමය ගැන දැනගත්තේ කොහෙන්ද? (අවම වශයෙන් එකක් Tick කරන්න) *</label>
+        <div class="choice-grid" id="sourceGroup">
+          <label class="choice-item"><input type="checkbox" name="source" value="Demo Link හරහා" /> Demo Link හරහා</label>
+          <label class="choice-item"><input type="checkbox" name="source" value="WhatsApp" /> WhatsApp</label>
+          <label class="choice-item"><input type="checkbox" name="source" value="Facebook" /> Facebook</label>
+          <label class="choice-item"><input type="checkbox" name="source" value="TikTok" /> TikTok</label>
+          <label class="choice-item"><input type="checkbox" name="source" value="Instagram" /> Instagram</label>
+          <label class="choice-item"><input type="checkbox" name="source" value="වෙනත් කෙනෙකුගේ Recommendation" /> වෙනත් කෙනෙකුගේ Recommendation</label>
+        </div>
+      </div>
+
+      <!-- 2. Demo practice check -->
+      <div class="field">
+        <label class="field-label" for="demoPractice">2. Demo එක අත්හදා බැලුවාද / Practice කළාද? *</label>
+        <select id="demoPractice" required>
+          <option value="">-- තෝරන්න --</option>
+          <option value="ඔව්, Demo අත්හදා බැලුවා / Practice කළා">ඔව්, Demo අත්හදා බැලුවා / Practice කළා</option>
+          <option value="තවම Practice කළේ නැහැ">තවම Practice කළේ නැහැ</option>
+          <option value="Demo Link අවශ්‍යයි">Demo Link අවශ්‍යයි</option>
+        </select>
+      </div>
+
+      <!-- 3. Exact Company Name only -->
+      <div class="field">
+        <label class="field-label" for="companyName">3. Company / Brand Name (හරියටම Spell කර ඇතුළත් කරන්න) *</label>
+        <input type="text" id="companyName" placeholder="උදා: CEYLON PREMIUM HARVEST" required />
+        <div class="warn-note">⚠️ මෙම නම Link එකට Lock වේ — පසුව වෙනස් කළ නොහැක. කරුණාකර spelling හරියටම පරීක්ෂා කරන්න.</div>
+      </div>
+
+      <div class="btn-row" style="margin-bottom: 18px;">
+        <button type="button" class="btn-primary" onclick="goToPaymentSection()">💳 බැංකු විස්තර සහ Slip Section වෙත යන්න</button>
+      </div>
+
+      <!-- 4. Bank Details & Slip Section -->
+      <div id="paymentSection" class="bank-box">
+        <div class="section-title">4. බැංකු විස්තර (Payment Details — රු. 3,000)</div>
+        <div class="bank-grid">
+          <div class="bank-cell"><span>Account Name</span><strong>K.G.Kushan Prasanga</strong></div>
+          <div class="bank-cell"><span>Bank</span><strong>BOC (Bank of Ceylon)</strong></div>
+          <div class="bank-cell"><span>Account Number</span><strong>84143377</strong></div>
+          <div class="bank-cell"><span>Branch</span><strong>Agalawatta</strong></div>
+        </div>
+
+        <div class="field" style="margin-top: 14px;">
+          <label class="field-label" for="transferMethod">5. ගෙවීම කළ ක්‍රමය (Online Banking / Fund Transfer) *</label>
+          <select id="transferMethod" required>
+            <option value="">-- තෝරන්න --</option>
+            <option value="Online Banking">Online Banking</option>
+            <option value="Fund Transfer (CEFT / SLIPS / App)">Fund Transfer (CEFT / SLIPS / App)</option>
+            <option value="Bank Deposit (Branch / CDM)">Bank Deposit (Branch / CDM)</option>
+          </select>
+        </div>
+
+        <div class="field" style="margin-bottom: 0;">
+          <label class="field-label" for="slipFile">6. Payment Slip / Receipt Upload (Screenshot / Photo) *</label>
+          <input type="file" id="slipFile" accept="image/*,.pdf" required />
+          <div class="hint" style="text-align: left;">
+            සටහන: මෙහි Slip එක තෝරාගැනීමෙන් ඔබට file එක පහසුවෙන් හඳුනාගැනීමට (practice) හැකි අතර, WhatsApp chat එක විවෘත වූ පසු එම slip එක ඉහළින්ම තෝරා attach කර එවන්න.
+          </div>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-wa">📲 WhatsApp හරහා Request &amp; Payment විස්තර එවන්න (070 40 40 776)</button>
+      <div class="hint">එකම ව්‍යාපාර නමින් අංශ කිහිපයකට link අවශ්‍ය නම් WhatsApp message එකේ සඳහන් කරන්න.</div>
+    </form>
+  </div>
+
+  <script>
+    function goToPaymentSection() {
+      const company = document.getElementById("companyName").value.trim();
+      const err = document.getElementById("formError");
+      if (!company) {
+        err.textContent = "කරුණාකර මුලින්ම Company / Brand Name එක හරියටම ඇතුළත් කරන්න.";
+        err.style.display = "block";
+        document.getElementById("companyName").focus();
+        return;
+      }
+      err.style.display = "none";
+      document.getElementById("paymentSection").scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function handleSubmit(e) {
+      e.preventDefault();
+      const err = document.getElementById("formError");
+      const checkedSources = Array.from(document.querySelectorAll('input[name="source"]:checked')).map(el => el.value);
+      const demoPractice = document.getElementById("demoPractice").value;
+      const companyName = document.getElementById("companyName").value.trim();
+      const transferMethod = document.getElementById("transferMethod").value;
+      const slipInput = document.getElementById("slipFile");
+      const slipName = slipInput.files && slipInput.files[0] ? slipInput.files[0].name : "";
+
+      if (checkedSources.length === 0) {
+        err.textContent = "කරුණාකර ඔබ පැමිණි මූලාශ්‍රය (Demo Link / WhatsApp / Facebook / TikTok / Instagram / Recommendation) සඳහා අවම වශයෙන් එකක් Tick කරන්න.";
+        err.style.display = "block";
+        document.getElementById("sourceGroup").scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+      if (!companyName) {
+        err.textContent = "කරුණාකර Company / Brand Name එක ඇතුළත් කරන්න.";
+        err.style.display = "block";
+        return;
+      }
+      if (!slipName) {
+        err.textContent = "කරුණාකර Payment Slip / Receipt එක upload කරන්න.";
+        err.style.display = "block";
+        return;
+      }
+      err.style.display = "none";
+
+      const msg =
+        `*DulaChem Barcode System — Lifetime Request (රු. 3,000)*
+` +
+        `Source: ${checkedSources.join(", ")}
+` +
+        `Demo Practice: ${demoPractice}
+` +
+        `Company Name (Locked): ${companyName}
+` +
+        `Payment Method: ${transferMethod}
+` +
+        `Slip File: ${slipName}
+` +
+        `කරුණාකර ඔබ තෝරාගත් Payment Slip එක දැන්ම මෙම WhatsApp chat එකේ attach කර එවන්න (file නම: ${slipName}).`;
+
+      window.open(`https://wa.me/94704040776?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+    }
+  </script>
+</body>
+</html>
